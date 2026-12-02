@@ -2,23 +2,588 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pages</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Crect x='12' y='6' width='13' height='16' rx='2.5' fill='%23fff' fill-opacity='.5'/%3E%3Crect x='8' y='10' width='13' height='16' rx='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1a1a1a; background: #fafafa; }
-  h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
-  ul { list-style: none; padding: 0; }
-  li { margin: 0.75rem 0; }
-  a { color: #0b5cad; text-decoration: none; font-size: 1.1rem; }
-  a:hover { text-decoration: underline; }
-  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } a { color: #6cb4ff; } }
+/* ---------- Tokens (Apple-style palette, system type) ---------- */
+:root{
+  --bg:#fff; --bg-alt:#f5f5f7; --fg:#1d1d1f; --fg-2:#6e6e73; --fg-3:#86868b; --line:#d2d2d7;
+  --link:#0066cc; --blue:#0071e3; --blue-hi:#0077ed; --foot-link:#424245;
+  --nav-bg:rgba(251,251,253,.8); --nav-fg:rgba(0,0,0,.8); --nav-line:rgba(0,0,0,.08); --sheet-bg:#fbfbfd;
+  --ctl-bg:rgba(210,210,215,.64); --ctl-bg-hi:rgba(223,223,227,.75); --ctl-fg:rgba(0,0,0,.56); --ctl-fg-hi:rgba(0,0,0,.88);
+  --toast-bg:rgba(29,29,31,.92); --toast-fg:#f5f5f7;
+  --edge:rgba(0,0,0,.06);
+  --ease:cubic-bezier(.25,.1,.25,1); --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --font:"SF Pro Display","SF Pro Text","SF Pro TH",-apple-system,BlinkMacSystemFont,"Segoe UI","Leelawadee UI","Noto Sans Thai","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000; --bg-alt:#161617; --fg:#f5f5f7; --fg-2:#a1a1a6; --fg-3:#86868b; --line:#424245;
+    --link:#2997ff; --foot-link:#d2d2d7;
+    --nav-bg:rgba(22,22,23,.8); --nav-fg:rgba(255,255,255,.8); --nav-line:rgba(255,255,255,.1); --sheet-bg:#161617;
+    --ctl-bg:rgba(66,66,69,.72); --ctl-bg-hi:rgba(73,73,76,.8); --ctl-fg:rgba(255,255,255,.8); --ctl-fg-hi:#fff;
+    --toast-bg:rgba(245,245,247,.94); --toast-fg:#1d1d1f;
+    --edge:rgba(255,255,255,.14);
+  }
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:56px}
+html.menu-open{overflow:hidden}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Global nav ---------- */
+.gnav{position:sticky;top:0;z-index:50;height:44px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 transparent;transition:box-shadow .4s var(--ease),background-color .3s var(--ease)}
+.gnav.is-scrolled{box-shadow:0 1px 0 var(--nav-line)}
+.gnav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1024px;height:100%;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+.gnav-logo{display:inline-flex;align-items:center;gap:7px;height:100%;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+.gnav-logo svg{display:block}
+.gnav-links{display:flex;gap:40px}
+.gnav-links a{display:block;font-size:12px;line-height:44px;letter-spacing:-.01em;color:var(--nav-fg);transition:color .3s var(--ease)}
+.gnav-links a:hover{color:var(--fg)}
+.gnav-menu,.gnav-sheet{display:none}
+
+@media (max-width:833px){
+  .gnav{height:48px}
+  .gnav-links{display:none}
+  html.js .gnav-menu{display:block;position:relative;width:48px;height:48px;margin-right:-15px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .gnav-menu span{position:absolute;left:15px;width:18px;height:1.5px;border-radius:1px;background:var(--fg);transition:transform .45s var(--ease-io)}
+  .gnav-menu span:first-child{top:20px}
+  .gnav-menu span:last-child{top:27px}
+  .menu-open .gnav-menu span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .menu-open .gnav-menu span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .menu-open .gnav{background:var(--sheet-bg);box-shadow:none}
+  html.js .gnav-sheet{display:block;position:fixed;inset:48px 0 0;z-index:49;overflow-y:auto;padding:12px 48px 48px;background:var(--sheet-bg);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+  html.menu-open .gnav-sheet{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+  .gnav-sheet li{opacity:0;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  .menu-open .gnav-sheet li{opacity:1;transform:none;transition:opacity .4s var(--ease) calc(.06s + var(--i)*.05s),transform .5s var(--ease-out) calc(.06s + var(--i)*.05s)}
+  .gnav-sheet a{display:block;padding:10px 0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:.007em;color:var(--fg)}
+}
+
+/* ---------- Tile grid ---------- */
+.grid{flex:1 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+@media (max-aspect-ratio:1/1){.grid{grid-template-columns:1fr}}
+.tile{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;min-height:580px;overflow:hidden;text-align:center;background:var(--bg-alt);color:var(--fg)}
+.tile:last-of-type:nth-of-type(odd){grid-column:1/-1}
+.tile--dark{background:#000;color:#f5f5f7;--tile-link:#2997ff;--ctl-bg:rgba(66,66,69,.72);--ctl-bg-hi:rgba(73,73,76,.8);--ctl-fg:rgba(255,255,255,.8);--ctl-fg-hi:#fff}
+@media (prefers-color-scheme:dark){.tile--dark{background:var(--bg-alt)}}
+.tile-hit{position:absolute;inset:0;z-index:1}
+.tile-copy{position:relative;z-index:2;padding:52px 28px 0;pointer-events:none}
+.tile-title{font-size:40px;line-height:1.2;font-weight:600;text-wrap:balance}
+.tile-title[lang="en"]{letter-spacing:-.005em}
+.tile-sub{margin-top:6px;font-size:21px;line-height:1.35;font-weight:400}
+.tile-sub[lang="en"]{letter-spacing:.011em}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin-top:22px}
+.tile-art{position:relative;z-index:0;width:100%;max-width:clamp(560px,52vh,760px);margin:auto 0;padding:12px 20px 28px}
+.tile-art svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;z-index:2;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-width:28px;padding:11px 22px;border:1px solid transparent;border-radius:980px;font-size:17px;line-height:1.17648;font-weight:400;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn-fill{background:var(--blue);color:#fff}
+.btn-fill:hover{background:var(--blue-hi)}
+.btn-line{background:transparent;color:var(--tile-link,var(--link));border-color:var(--tile-link,var(--link))}
+.btn-line:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+html:not(.js) [data-share]{display:none}
+
+/* Play / pause control for each illustration */
+.art-toggle{position:absolute;right:20px;bottom:20px;z-index:3;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--ctl-bg);color:var(--ctl-fg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.art-toggle::before{content:"";position:absolute;inset:-4px}
+.art-toggle:hover{background:var(--ctl-bg-hi);color:var(--ctl-fg-hi)}
+.art-toggle svg{width:14px;height:14px;fill:currentColor}
+.art-toggle .i-play,.art-toggle[data-state="paused"] .i-pause{display:none}
+.art-toggle[data-state="paused"] .i-play{display:block}
+html:not(.js) .art-toggle{display:none}
+
+/* ---------- Illustration: Agent Vault ---------- */
+.v-glow,.v-lit,.v-ping{opacity:0}
+.v-pulse{stroke-dasharray:16 200;stroke-dashoffset:16;opacity:0}
+.v-agent{color:rgba(235,235,245,.6)}
+.v-dial{animation:v-dial 9s var(--ease) infinite}
+.v-handle{animation:v-handle 9s var(--ease-io) infinite}
+.v-bolt{animation:v-bolt 9s var(--ease-io) infinite}
+.v-glow,.v-lit{animation:v-glow 9s var(--ease) infinite}
+.v-pulse{animation:v-pulse 9s linear infinite;animation-delay:calc(var(--k,0)*.16s)}
+.v-agent{animation:v-agent 9s var(--ease) infinite;animation-delay:calc(var(--k,0)*.16s)}
+.v-ping{animation:v-ping 9s var(--ease-out) infinite;animation-delay:calc(var(--k,0)*.16s)}
+
+@keyframes v-dial{0%,6%{transform:rotate(0deg)}17%{transform:rotate(150deg)}27%{transform:rotate(60deg)}38%,84%{transform:rotate(210deg)}97%,100%{transform:rotate(360deg)}}
+@keyframes v-handle{0%,40%{transform:rotate(0deg)}49%,78%{transform:rotate(-60deg)}88%,100%{transform:rotate(0deg)}}
+@keyframes v-bolt{0%,41%{transform:translateY(0)}50%,78%{transform:translateY(17px)}87%,100%{transform:translateY(0)}}
+@keyframes v-glow{0%,47%{opacity:0}55%,76%{opacity:1}87%,100%{opacity:0}}
+@keyframes v-pulse{0%,53%{stroke-dashoffset:16;opacity:0}54%{stroke-dashoffset:16;opacity:1;animation-timing-function:cubic-bezier(.45,0,.25,1)}64%{stroke-dashoffset:-100;opacity:1}65%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes v-agent{0%,63%{color:rgba(235,235,245,.6)}66%,80%{color:#64d2ff}90%,100%{color:rgba(235,235,245,.6)}}
+@keyframes v-ping{0%,63%{opacity:0;transform:scale(1)}64%{opacity:.9;transform:scale(1)}78%,100%{opacity:0;transform:scale(2.1)}}
+
+/* ---------- Illustration: three apps become one ---------- */
+.m-merged,.m-ripple{opacity:0}
+.m-sheen{transform:translateX(-150px)}
+.m-plus{fill:var(--fg-3);font-size:30px;font-weight:300}
+.m-label{fill:currentColor;font-size:15px;font-weight:600}
+.m-edge{stroke:var(--edge);stroke-width:1}
+.m-left{animation:m-left 8s var(--ease-io) infinite}
+.m-mid{animation:m-mid 8s var(--ease-io) infinite}
+.m-right{animation:m-right 8s var(--ease-io) infinite}
+.m-merged{animation:m-merged 8s var(--ease-io) infinite}
+.m-ripple{animation:m-ripple 8s var(--ease-out) infinite}
+.m-sheen{animation:m-sheen 8s var(--ease-io) infinite}
+.m-label{animation:m-label 8s var(--ease) infinite}
+.m-plus{animation:m-plus 8s var(--ease) infinite}
+.m-bob{animation:m-bob 3.4s var(--ease-io) infinite alternate;animation-delay:var(--b,0s)}
+
+@keyframes m-left{0%,16%{transform:none;opacity:1}34%{transform:translateX(130px) rotate(12deg) scale(.6);opacity:1}38%,84%{transform:translateX(130px) rotate(12deg) scale(.5);opacity:0}96%,100%{transform:none;opacity:1}}
+@keyframes m-mid{0%,18%{transform:none;opacity:1}34%{transform:scale(.6);opacity:1}38%,84%{transform:scale(.5);opacity:0}96%,100%{transform:none;opacity:1}}
+@keyframes m-right{0%,16%{transform:none;opacity:1}34%{transform:translateX(-130px) rotate(-12deg) scale(.6);opacity:1}38%,84%{transform:translateX(-130px) rotate(-12deg) scale(.5);opacity:0}96%,100%{transform:none;opacity:1}}
+@keyframes m-merged{0%,32%{opacity:0;transform:scale(.45)}39%{opacity:1;transform:scale(1.07)}45%,80%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(.45)}}
+@keyframes m-ripple{0%,36%{opacity:0;transform:scale(.8)}37%{opacity:.7;transform:scale(.8)}56%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes m-sheen{0%,50%{transform:translateX(-150px)}64%,100%{transform:translateX(150px)}}
+@keyframes m-label{0%,14%{opacity:1}24%,86%{opacity:0}96%,100%{opacity:1}}
+@keyframes m-plus{0%,12%{opacity:1}20%,88%{opacity:0}97%,100%{opacity:1}}
+@keyframes m-bob{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+
+/* Illustrations hold still unless on screen and not paused */
+.tile-art:not(.is-playing) *{animation-play-state:paused}
+
+/* ---------- Footer ---------- */
+.gfoot{background:var(--bg-alt);color:var(--fg-2);font-size:12px;line-height:1.5}
+.gfoot-inner{max-width:1024px;margin:0 auto;padding:18px max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.gfoot-dir h2{margin-bottom:8px;font-size:12px;line-height:1.5;font-weight:600;color:var(--fg)}
+.gfoot-dir li{margin-bottom:6px}
+.gfoot a{color:var(--foot-link)}
+.gfoot a:hover{text-decoration:underline}
+.gfoot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;max-width:calc(100% - 40px);padding:12px 20px;border-radius:980px;background:var(--toast-bg);color:var(--toast-fg);font-size:15px;line-height:1.3;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s var(--ease),transform .45s var(--ease-out)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1068px){
+  .tile{min-height:500px}
+  .tile-copy{padding-top:44px}
+  .tile-title{font-size:32px}
+  .tile-sub{font-size:19px}
+}
+@media (max-width:734px){
+  .grid{grid-template-columns:1fr}
+  .tile{min-height:0}
+  .tile-copy{padding:40px 20px 0}
+  .ctas{margin-top:18px}
+  .btn{padding:9px 18px;font-size:15px}
+  .tile-art{padding:16px 16px 24px}
+  .art-toggle{right:14px;bottom:14px}
+}
+
+/* ---------- Tiles rise in (skipped with reduced motion) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  html.js .tile{opacity:0;transform:translateY(64px);transition:opacity 1s var(--ease) var(--delay,0s),transform 1.4s var(--ease-out) var(--delay,0s)}
+  html.js .tile.is-in{opacity:1;transform:none}
+}
+
+@media print{
+  .gnav,.gnav-sheet,.art-toggle,.toast{display:none!important}
+  html.js .tile{opacity:1!important;transform:none!important}
+  .tile{break-inside:avoid}
+}
 </style>
 </head>
-<body>
-<h1>Pages</h1>
-<ul>
-  <li><a href="agent-vault-presentation.html">Agent Vault ทำงานอย่างไร</a></li>
-  <li><a href="vscode-zed-krypton.html">สามโปรแกรม รวมเป็นหนึ่ง: VS Code + Zed + Krypton</a></li>
-</ul>
+<body id="top">
+<!-- Adding a page: copy one <article class="tile"> block, then add the same link to .gnav-links, #gnav-sheet and the footer list. -->
+
+<header class="gnav">
+  <nav class="gnav-inner" aria-label="เมนูหลัก">
+    <a class="gnav-logo" href="#top">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="1.75" width="10" height="12" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><rect x="2" y="4.25" width="10" height="12" rx="2.25" fill="currentColor"/></svg>
+      <span lang="en">Pages</span>
+    </a>
+    <ul class="gnav-links">
+      <li><a href="agent-vault-presentation.html" lang="en">Agent Vault</a></li>
+      <li><a href="vscode-zed-krypton.html" lang="en">VS Code + Zed + Krypton</a></li>
+    </ul>
+    <button class="gnav-menu" type="button" aria-expanded="false" aria-controls="gnav-sheet" aria-label="เปิดเมนู"><span></span><span></span></button>
+  </nav>
+</header>
+<div class="gnav-sheet" id="gnav-sheet" inert>
+  <ul>
+    <li style="--i:0"><a href="agent-vault-presentation.html" lang="en">Agent Vault</a></li>
+    <li style="--i:1"><a href="vscode-zed-krypton.html" lang="en">VS Code + Zed + Krypton</a></li>
+  </ul>
+</div>
+
+<main class="grid">
+  <h1 class="sr-only" lang="en">Pages</h1>
+
+  <!-- Agent Vault -->
+  <article class="tile tile--dark" aria-labelledby="t1 t1s">
+    <a class="tile-hit" href="agent-vault-presentation.html" tabindex="-1" aria-hidden="true"></a>
+    <div class="tile-copy">
+      <h2 class="tile-title" id="t1" lang="en">Agent Vault</h2>
+      <p class="tile-sub" id="t1s">ทำงานอย่างไร</p>
+      <div class="ctas">
+        <a class="btn btn-fill" href="agent-vault-presentation.html" aria-label="เปิดดู Agent Vault ทำงานอย่างไร">เปิดดู</a>
+        <button class="btn btn-line" type="button" data-share="agent-vault-presentation.html" data-title="Agent Vault ทำงานอย่างไร" aria-label="คัดลอกลิงก์ Agent Vault ทำงานอย่างไร">คัดลอกลิงก์</button>
+      </div>
+    </div>
+    <div class="tile-art" aria-hidden="true">
+      <svg class="art vault" viewBox="0 0 480 300" focusable="false">
+        <defs>
+          <radialGradient id="v-door" cx=".38" cy=".3" r=".85">
+            <stop offset="0" stop-color="#4b4b52"/><stop offset=".5" stop-color="#232328"/><stop offset="1" stop-color="#0d0d10"/>
+          </radialGradient>
+          <linearGradient id="v-metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ececf1"/><stop offset=".3" stop-color="#8e8e93"/><stop offset=".55" stop-color="#3a3a3c"/><stop offset=".8" stop-color="#b4b4b9"/><stop offset="1" stop-color="#5a5a5e"/>
+          </linearGradient>
+          <linearGradient id="v-boltg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5a5a5e"/><stop offset=".5" stop-color="#e5e5ea"/><stop offset="1" stop-color="#48484a"/>
+          </linearGradient>
+          <radialGradient id="v-glowg">
+            <stop offset="0" stop-color="#2997ff" stop-opacity=".55"/><stop offset=".45" stop-color="#2997ff" stop-opacity=".16"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="v-hubg" cx=".4" cy=".35" r=".7">
+            <stop offset="0" stop-color="#66666c"/><stop offset="1" stop-color="#1c1c1e"/>
+          </radialGradient>
+          <g id="v-bot">
+            <circle r="18" fill="#141416" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5"/>
+            <rect x="-8" y="-4" width="16" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M0-4v-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cy="-9.2" r="1.7" fill="currentColor"/>
+            <circle cx="-3.3" cy="1.5" r="1.5" fill="currentColor"/>
+            <circle cx="3.3" cy="1.5" r="1.5" fill="currentColor"/>
+          </g>
+          <path id="v-key" d="M0-10a5.5 5.5 0 0 1 3.4 9.8L5.5 10h-11l2.1-10.2A5.5 5.5 0 0 1 0-10z"/>
+        </defs>
+
+        <!-- wires from the vault to each agent, and the secret travelling along them -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#fff" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="2 6">
+            <path d="M137 97Q112 64 90 64"/>
+            <path d="M343 97Q368 64 390 64"/>
+            <path d="M137 203Q112 236 90 236"/>
+            <path d="M343 203Q368 236 390 236"/>
+          </g>
+          <g stroke="#64d2ff" stroke-width="3">
+            <path class="v-pulse" style="--k:0" pathLength="100" d="M137 97Q112 64 90 64"/>
+            <path class="v-pulse" style="--k:1" pathLength="100" d="M343 97Q368 64 390 64"/>
+            <path class="v-pulse" style="--k:2" pathLength="100" d="M137 203Q112 236 90 236"/>
+            <path class="v-pulse" style="--k:3" pathLength="100" d="M343 203Q368 236 390 236"/>
+          </g>
+        </g>
+
+        <!-- the vault -->
+        <g transform="translate(240 150)">
+          <circle class="v-glow" r="150" fill="url(#v-glowg)"/>
+          <circle r="116" fill="#0b0b0d" stroke="#fff" stroke-opacity=".1"/>
+          <circle r="106" fill="none" stroke="#fff" stroke-opacity=".05"/>
+          <g fill="url(#v-boltg)">
+            <g><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(45)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(90)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(135)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(180)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(225)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(270)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+            <g transform="rotate(315)"><rect class="v-bolt" x="-6" y="-114" width="12" height="20" rx="3"/></g>
+          </g>
+          <circle r="96" fill="url(#v-door)" stroke="url(#v-metal)" stroke-width="5"/>
+          <circle r="84" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
+          <g class="v-dial">
+            <circle r="66" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-dasharray="1.2 5.71"/>
+            <circle r="64" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="10" stroke-dasharray="2 31.51"/>
+            <circle cy="-76" r="3" fill="#2997ff"/>
+          </g>
+          <g class="v-handle">
+            <path d="M0 0V-46M0 0L39.84 23M0 0L-39.84 23" fill="none" stroke="url(#v-metal)" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#d1d1d6">
+              <circle cy="-46" r="7"/>
+              <circle cx="39.84" cy="23" r="7"/>
+              <circle cx="-39.84" cy="23" r="7"/>
+            </g>
+          </g>
+          <circle r="24" fill="url(#v-hubg)" stroke="#fff" stroke-opacity=".2"/>
+          <use href="#v-key" fill="#0a0a0c"/>
+          <use class="v-lit" href="#v-key" fill="#2997ff"/>
+        </g>
+
+        <!-- agents -->
+        <g transform="translate(72 64)" style="--k:0"><circle class="v-ping" r="18" fill="none" stroke="#64d2ff" stroke-width="1.5"/><use class="v-agent" href="#v-bot"/></g>
+        <g transform="translate(408 64)" style="--k:1"><circle class="v-ping" r="18" fill="none" stroke="#64d2ff" stroke-width="1.5"/><use class="v-agent" href="#v-bot"/></g>
+        <g transform="translate(72 236)" style="--k:2"><circle class="v-ping" r="18" fill="none" stroke="#64d2ff" stroke-width="1.5"/><use class="v-agent" href="#v-bot"/></g>
+        <g transform="translate(408 236)" style="--k:3"><circle class="v-ping" r="18" fill="none" stroke="#64d2ff" stroke-width="1.5"/><use class="v-agent" href="#v-bot"/></g>
+      </svg>
+    </div>
+    <button class="art-toggle" type="button" data-state="playing" aria-label="หยุดภาพเคลื่อนไหว">
+      <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h2.6v11H3zM8.4 1.5H11v11H8.4z"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.4 1.1a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+  </article>
+
+  <!-- VS Code + Zed + Krypton -->
+  <article class="tile" aria-labelledby="t2 t2s">
+    <a class="tile-hit" href="vscode-zed-krypton.html" tabindex="-1" aria-hidden="true"></a>
+    <div class="tile-copy">
+      <h2 class="tile-title" id="t2">สามโปรแกรม รวมเป็นหนึ่ง</h2>
+      <p class="tile-sub" id="t2s" lang="en">VS Code + Zed + Krypton</p>
+      <div class="ctas">
+        <a class="btn btn-fill" href="vscode-zed-krypton.html" aria-label="เปิดดู สามโปรแกรม รวมเป็นหนึ่ง: VS Code + Zed + Krypton">เปิดดู</a>
+        <button class="btn btn-line" type="button" data-share="vscode-zed-krypton.html" data-title="สามโปรแกรม รวมเป็นหนึ่ง: VS Code + Zed + Krypton" aria-label="คัดลอกลิงก์ สามโปรแกรม รวมเป็นหนึ่ง: VS Code + Zed + Krypton">คัดลอกลิงก์</button>
+      </div>
+    </div>
+    <div class="tile-art" aria-hidden="true">
+      <svg class="art merge" viewBox="0 0 480 300" focusable="false">
+        <defs>
+          <linearGradient id="m-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ac8fa"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
+          <linearGradient id="m-graphite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e5e64"/><stop offset="1" stop-color="#1d1d1f"/></linearGradient>
+          <linearGradient id="m-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2a8ff"/><stop offset="1" stop-color="#7a3cf0"/></linearGradient>
+          <linearGradient id="m-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="m-shade"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-b1"><stop offset="0" stop-color="#2f8bff"/><stop offset="1" stop-color="#2f8bff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-b2"><stop offset="0" stop-color="#9b5cff"/><stop offset="1" stop-color="#9b5cff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-b3"><stop offset="0" stop-color="#64d2ff"/><stop offset="1" stop-color="#64d2ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="m-sheeng" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="m-clip"><rect x="-60" y="-60" width="120" height="120" rx="28"/></clipPath>
+          <g id="m-code" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-12-10-22 0l10 10M12-10l10 10-10 10M5-14-5 14"/></g>
+          <path id="m-bolt" d="M3-20-12 3h11l-3 17L12-4H1z" fill="#fff"/>
+          <g id="m-gem"><path d="M-17-6-9-16H9l8 10L0 17z" fill="#fff"/><path d="M-17-6h34M-9-16l5 10L0 17M9-16 4-6 0 17" fill="none" stroke="#7a3cf0" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/></g>
+        </defs>
+
+        <g class="m-plus" text-anchor="middle">
+          <text x="175" y="146">+</text>
+          <text x="305" y="146">+</text>
+        </g>
+
+        <!-- VS Code -->
+        <g transform="translate(110 136)">
+          <g class="m-left">
+            <ellipse cy="58" rx="38" ry="7" fill="url(#m-shade)"/>
+            <g class="m-bob" style="--b:-.4s">
+              <rect x="-46" y="-46" width="92" height="92" rx="21" fill="url(#m-blue)"/>
+              <rect x="-46" y="-46" width="92" height="92" rx="21" fill="url(#m-gloss)"/>
+              <rect class="m-edge" x="-45.5" y="-45.5" width="91" height="91" rx="20.5" fill="none"/>
+              <use href="#m-code"/>
+            </g>
+          </g>
+          <text class="m-label" y="90" text-anchor="middle">VS Code</text>
+        </g>
+
+        <!-- Zed -->
+        <g transform="translate(240 136)">
+          <g class="m-mid">
+            <ellipse cy="58" rx="38" ry="7" fill="url(#m-shade)"/>
+            <g class="m-bob" style="--b:-1.6s">
+              <rect x="-46" y="-46" width="92" height="92" rx="21" fill="url(#m-graphite)"/>
+              <rect x="-46" y="-46" width="92" height="92" rx="21" fill="url(#m-gloss)"/>
+              <rect class="m-edge" x="-45.5" y="-45.5" width="91" height="91" rx="20.5" fill="none"/>
+              <use href="#m-bolt"/>
+            </g>
+          </g>
+          <text class="m-label" y="90" text-anchor="middle">Zed</text>
+        </g>
+
+        <!-- Krypton -->
+        <g transform="translate(370 136)">
+          <g class="m-right">
+            <ellipse cy="58" rx="38" ry="7" fill="url(#m-shade)"/>
+            <g class="m-bob" style="--b:-2.7s">
+              <rect x="-46" y="-46" width="92" height="92" rx="21" fill="url(#m-violet)"/>
+              <rect x="-46" y="-46" width="92" height="92" rx="21" fill="url(#m-gloss)"/>
+              <rect class="m-edge" x="-45.5" y="-45.5" width="91" height="91" rx="20.5" fill="none"/>
+              <use href="#m-gem"/>
+            </g>
+          </g>
+          <text class="m-label" y="90" text-anchor="middle">Krypton</text>
+        </g>
+
+        <!-- the combined app -->
+        <g transform="translate(240 136)">
+          <rect class="m-ripple" x="-64" y="-64" width="128" height="128" rx="30" fill="none" stroke="#9b5cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <g class="m-merged">
+            <ellipse cy="76" rx="50" ry="8" fill="url(#m-shade)"/>
+            <g clip-path="url(#m-clip)">
+              <rect x="-60" y="-60" width="120" height="120" fill="#1d1d1f"/>
+              <circle cx="-34" cy="-38" r="80" fill="url(#m-b1)"/>
+              <circle cx="42" cy="44" r="84" fill="url(#m-b2)"/>
+              <circle cx="44" cy="-48" r="52" fill="url(#m-b3)" opacity=".8"/>
+              <rect x="-60" y="-60" width="120" height="120" fill="url(#m-gloss)"/>
+              <g transform="rotate(18)"><rect class="m-sheen" x="-22" y="-110" width="44" height="220" fill="url(#m-sheeng)"/></g>
+            </g>
+            <rect class="m-edge" x="-59.5" y="-59.5" width="119" height="119" rx="27.5" fill="none"/>
+            <use href="#m-code" transform="translate(0 -20) scale(.62)"/>
+            <use href="#m-bolt" transform="translate(-22 21) scale(.62)"/>
+            <use href="#m-gem" transform="translate(22 21) scale(.62)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <button class="art-toggle" type="button" data-state="playing" aria-label="หยุดภาพเคลื่อนไหว">
+      <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h2.6v11H3zM8.4 1.5H11v11H8.4z"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.4 1.1a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+  </article>
+
+</main>
+
+<footer class="gfoot">
+  <div class="gfoot-inner">
+    <nav class="gfoot-dir" aria-labelledby="dir-title">
+      <h2 id="dir-title">ทุกหน้า</h2>
+      <ul>
+        <li><a href="agent-vault-presentation.html">Agent Vault ทำงานอย่างไร</a></li>
+        <li><a href="vscode-zed-krypton.html">สามโปรแกรม รวมเป็นหนึ่ง: VS Code + Zed + Krypton</a></li>
+      </ul>
+    </nav>
+    <div class="gfoot-legal">
+      <span lang="en">Pages</span>
+      <a href="#top">กลับขึ้นด้านบน</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasIO = 'IntersectionObserver' in window;
+  const onChange = (mq, fn) => (mq.addEventListener ? mq.addEventListener('change', fn) : mq.addListener(fn));
+
+  /* Tiles rise in on load, later ones as they scroll into view */
+  const tiles = document.querySelectorAll('.tile');
+  const t0 = performance.now();
+  const reveal = (list) => {
+    const lead = performance.now() - t0 < 800 ? 0.08 : 0;
+    list.forEach((el, i) => {
+      el.style.setProperty('--delay', (lead + i * 0.12).toFixed(2) + 's');
+      el.classList.add('is-in');
+    });
+  };
+  if (hasIO) {
+    const io = new IntersectionObserver((entries) => {
+      const hits = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+      hits.forEach((el) => io.unobserve(el));
+      if (hits.length) reveal(hits);
+    }, { threshold: 0.1 });
+    tiles.forEach((t) => io.observe(t));
+  } else {
+    reveal([...tiles]);
+  }
+
+  /* Illustrations play while on screen; visitors can pause them.
+     With reduced motion they start paused and play only on request. */
+  const arts = [...tiles].map((tile) => ({
+    art: tile.querySelector('.tile-art'),
+    btn: tile.querySelector('.art-toggle'),
+    visible: !hasIO,
+    paused: reduce.matches,
+  })).filter((a) => a.art && a.btn);
+  const sync = (a) => {
+    a.art.classList.toggle('is-playing', a.visible && !a.paused);
+    a.btn.dataset.state = a.paused ? 'paused' : 'playing';
+    a.btn.setAttribute('aria-label', a.paused ? 'เล่นภาพเคลื่อนไหว' : 'หยุดภาพเคลื่อนไหว');
+  };
+  arts.forEach((a) => {
+    a.btn.addEventListener('click', () => { a.paused = !a.paused; sync(a); });
+    sync(a);
+  });
+  if (hasIO) {
+    const artIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const a = arts.find((x) => x.art === e.target);
+        if (!a) return;
+        a.visible = e.intersectionRatio >= 0.2;
+        sync(a);
+      });
+    }, { threshold: [0, 0.2] });
+    arts.forEach((a) => artIO.observe(a.art));
+  }
+  onChange(reduce, (e) => arts.forEach((a) => { a.paused = e.matches; sync(a); }));
+
+  /* Hairline under the nav once the page has scrolled */
+  const nav = document.querySelector('.gnav');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      nav.classList.toggle('is-scrolled', window.scrollY > 2);
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Mobile menu */
+  const menuBtn = document.querySelector('.gnav-menu');
+  const sheet = document.getElementById('gnav-sheet');
+  const behind = [document.querySelector('main'), document.querySelector('.gfoot')];
+  const setMenu = (open) => {
+    root.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+    sheet.toggleAttribute('inert', !open);
+    behind.forEach((el) => el && el.toggleAttribute('inert', open));
+  };
+  menuBtn.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
+  });
+  const wide = matchMedia('(min-width: 834px)');
+  onChange(wide, () => { if (wide.matches) setMenu(false); });
+
+  /* Copy link (or the share sheet on touch devices) */
+  const canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
+  if (canShare) {
+    document.querySelectorAll('[data-share]').forEach((b) => {
+      b.textContent = 'แชร์';
+      b.setAttribute('aria-label', 'แชร์ ' + b.dataset.title);
+    });
+  }
+  const toast = document.querySelector('.toast');
+  let toastTimer = 0;
+  const say = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2400);
+  };
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) { /* use the fallback below */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    ta.remove();
+    return ok;
+  };
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-share]');
+    if (!b) return;
+    const url = new URL(b.dataset.share, location.href).href;
+    if (canShare) {
+      try { await navigator.share({ title: b.dataset.title, url }); return; }
+      catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    say((await copy(url)) ? 'คัดลอกลิงก์แล้ว' : 'คัดลอกลิงก์ไม่ได้ในเบราว์เซอร์นี้');
+  });
+})();
+</script>
 </body>
 </html>
