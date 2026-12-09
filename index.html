@@ -153,6 +153,36 @@ html:not(.js) .art-toggle{display:none}
 @keyframes m-plus{0%,12%{opacity:1}20%,88%{opacity:0}97%,100%{opacity:1}}
 @keyframes m-bob{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
 
+/* ---------- Illustration: Pascal and FoxPro, line by line into C# ---------- */
+.c-mono{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.c-edge{stroke:var(--edge);stroke-width:1}
+.c-ring{stroke:var(--bg-alt);stroke-width:4}
+.c-pas{fill:#ffe45e}
+.c-pas tspan{fill:#fff;font-weight:700}
+.c-pas .c-str{fill:#7ee8fa;font-weight:400}
+.c-cs{fill:#f5f5f7}
+.c-cs tspan{fill:#ff7ab2;font-weight:600}
+.c-cs .c-type{fill:#6bdfff;font-weight:400}
+.c-cs .c-str{fill:#ffa14f;font-weight:400}
+.c-bar{opacity:0;animation:c-bar 12s var(--ease-io) infinite}
+.c-beat{animation:c-beat 12s var(--ease) infinite}
+.c-l1,.c-l2,.c-l3,.c-l4,.c-l5,.c-l6,.c-l7{animation:12s var(--ease-out) infinite}
+.c-l1{animation-name:c-l1}.c-l2{animation-name:c-l2}.c-l3{animation-name:c-l3}.c-l4{animation-name:c-l4}.c-l5{animation-name:c-l5}.c-l6{animation-name:c-l6}.c-l7{animation-name:c-l7}
+.c-slip{animation:c-slip 12s var(--ease-out) infinite}
+.c-check{animation:c-check 12s var(--ease-out) infinite}
+
+@keyframes c-bar{0%,9%{opacity:0;transform:translateY(0)}11%{opacity:1;transform:translateY(0)}18%{transform:translateY(0)}20%,26%{transform:translateY(18px)}28%,34%{transform:translateY(36px)}36%,42%{transform:translateY(54px)}44%,50%{transform:translateY(72px)}52%,58%{transform:translateY(90px)}60%{transform:translateY(108px)}66%{opacity:1;transform:translateY(108px)}70%,100%{opacity:0;transform:translateY(108px)}}
+@keyframes c-beat{0%,8%,16%,24%,32%,40%,48%,56%,64%,100%{transform:none}12%,20%,28%,36%,44%,52%,60%{transform:scale(1.16)}}
+@keyframes c-l1{0%,4%{opacity:1;transform:none}8%,11%{opacity:0;transform:translateX(-8px)}15%,100%{opacity:1;transform:none}}
+@keyframes c-l2{0%,4%{opacity:1;transform:none}8%,19%{opacity:0;transform:translateX(-8px)}23%,100%{opacity:1;transform:none}}
+@keyframes c-l3{0%,4%{opacity:1;transform:none}8%,27%{opacity:0;transform:translateX(-8px)}31%,100%{opacity:1;transform:none}}
+@keyframes c-l4{0%,4%{opacity:1;transform:none}8%,35%{opacity:0;transform:translateX(-8px)}39%,100%{opacity:1;transform:none}}
+@keyframes c-l5{0%,4%{opacity:1;transform:none}8%,43%{opacity:0;transform:translateX(-8px)}47%,100%{opacity:1;transform:none}}
+@keyframes c-l6{0%,4%{opacity:1;transform:none}8%,51%{opacity:0;transform:translateX(-8px)}55%,100%{opacity:1;transform:none}}
+@keyframes c-l7{0%,4%{opacity:1;transform:none}8%,59%{opacity:0;transform:translateX(-8px)}63%,100%{opacity:1;transform:none}}
+@keyframes c-slip{0%,4%{opacity:1;transform:none}8%,66%{opacity:0;transform:translateY(10px)}72%,100%{opacity:1;transform:none}}
+@keyframes c-check{0%,4%{transform:none}8%,70%{transform:scale(0)}76%{transform:scale(1.2)}80%,100%{transform:none}}
+
 /* Illustrations hold still unless on screen and not paused */
 .tile-art:not(.is-playing) *{animation-play-state:paused}
 
@@ -212,6 +242,7 @@ html:not(.js) .art-toggle{display:none}
     <ul class="gnav-links">
       <li><a href="agent-vault-presentation.html" lang="en">Agent Vault</a></li>
       <li><a href="vscode-zed-krypton.html" lang="en">VS Code + Zed + Krypton</a></li>
+      <li><a href="csharp-for-accountants-pascal-foxpro.html" lang="en">C# from Pascal + FoxPro</a></li>
     </ul>
     <button class="gnav-menu" type="button" aria-expanded="false" aria-controls="gnav-sheet" aria-label="เปิดเมนู"><span></span><span></span></button>
   </nav>
@@ -220,6 +251,7 @@ html:not(.js) .art-toggle{display:none}
   <ul>
     <li style="--i:0"><a href="agent-vault-presentation.html" lang="en">Agent Vault</a></li>
     <li style="--i:1"><a href="vscode-zed-krypton.html" lang="en">VS Code + Zed + Krypton</a></li>
+    <li style="--i:2"><a href="csharp-for-accountants-pascal-foxpro.html" lang="en">C# from Pascal + FoxPro</a></li>
   </ul>
 </div>
 
@@ -433,6 +465,108 @@ html:not(.js) .art-toggle{display:none}
     </button>
   </article>
 
+  <!-- C# from Pascal and FoxPro -->
+  <article class="tile" aria-labelledby="t3 t3s">
+    <a class="tile-hit" href="csharp-for-accountants-pascal-foxpro.html" tabindex="-1" aria-hidden="true"></a>
+    <div class="tile-copy">
+      <h2 class="tile-title" id="t3">แผนการเรียน C#</h2>
+      <p class="tile-sub" id="t3s">จาก Pascal และ FoxPro</p>
+      <div class="ctas">
+        <a class="btn btn-fill" href="csharp-for-accountants-pascal-foxpro.html" aria-label="เปิดดู แผนการเรียน C# จาก Pascal และ FoxPro">เปิดดู</a>
+        <button class="btn btn-line" type="button" data-share="csharp-for-accountants-pascal-foxpro.html" data-title="แผนการเรียน C# จาก Pascal และ FoxPro" aria-label="คัดลอกลิงก์ แผนการเรียน C# จาก Pascal และ FoxPro">คัดลอกลิงก์</button>
+      </div>
+    </div>
+    <div class="tile-art" aria-hidden="true">
+      <svg class="art xlate" viewBox="0 0 480 300" focusable="false">
+        <defs>
+          <linearGradient id="c-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2e"/><stop offset="1" stop-color="#1c1c1e"/></linearGradient>
+          <linearGradient id="c-crt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="c-shade"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+
+        <!-- what you already write: FoxPro behind, Pascal in front -->
+        <g transform="translate(12 56)">
+          <ellipse cx="111" cy="190" rx="96" ry="7" fill="url(#c-shade)"/>
+          <rect x="12" y="-18" width="198" height="60" rx="12" fill="#070f73"/>
+          <rect class="c-edge" x="12.5" y="-17.5" width="197" height="59" rx="11.5" fill="none"/>
+          <text class="c-mono" x="111" y="-5.5" font-size="9" text-anchor="middle" fill="#fff" fill-opacity=".7">LEDGER.PRG</text>
+          <rect width="222" height="184" rx="14" fill="#0a16a6"/>
+          <rect x="7.5" y="14.5" width="207" height="162" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/>
+          <rect x="74" y="8" width="74" height="13" fill="#0a16a6"/>
+          <text class="c-mono" x="111" y="18" font-size="9" text-anchor="middle" fill="#fff">LEDGER.PAS</text>
+          <rect class="c-bar" x="12" y="32" width="198" height="18" rx="3" fill="#fff" fill-opacity=".18"/>
+          <g class="c-mono c-pas" font-size="10">
+            <text x="20" y="44.5"><tspan>for</tspan> i := 1 <tspan>to</tspan> count <tspan>do</tspan></text>
+            <text x="20" y="62.5"><tspan>begin</tspan></text>
+            <text x="32" y="80.5">debit := debit + dr[i];</text>
+            <text x="32" y="98.5">credit := credit + cr[i];</text>
+            <text x="20" y="116.5"><tspan>end</tspan>;</text>
+            <text x="20" y="134.5"><tspan>if</tspan> debit &lt;&gt; credit <tspan>then</tspan></text>
+            <text x="32" y="152.5">WriteLn(<tspan class="c-str">'ไม่สมดุล'</tspan>);</text>
+          </g>
+          <rect width="222" height="184" rx="14" fill="url(#c-crt)"/>
+          <rect class="c-edge" x=".5" y=".5" width="221" height="183" rx="13.5" fill="none"/>
+        </g>
+
+        <!-- the same check, arriving in C# one line at a time -->
+        <g transform="translate(246 56)">
+          <ellipse cx="111" cy="190" rx="96" ry="7" fill="url(#c-shade)"/>
+          <rect width="222" height="184" rx="14" fill="url(#c-ink)"/>
+          <rect class="c-edge" x=".5" y=".5" width="221" height="183" rx="13.5" fill="none"/>
+          <circle cx="18" cy="16" r="4" fill="#ff5f57"/>
+          <circle cx="31" cy="16" r="4" fill="#febc2e"/>
+          <circle cx="44" cy="16" r="4" fill="#28c840"/>
+          <text class="c-mono" x="111" y="19.5" font-size="9" text-anchor="middle" fill="#fff" fill-opacity=".55">Ledger.cs</text>
+          <rect class="c-bar" x="12" y="32" width="198" height="18" rx="4" fill="#2997ff" fill-opacity=".3"/>
+          <g class="c-mono c-cs" font-size="10">
+            <text class="c-l1" x="20" y="44.5"><tspan>foreach</tspan> (<tspan>var</tspan> line <tspan>in</tspan> lines)</text>
+            <text class="c-l2" x="20" y="62.5">{</text>
+            <text class="c-l3" x="32" y="80.5">debit += line.Dr;</text>
+            <text class="c-l4" x="32" y="98.5">credit += line.Cr;</text>
+            <text class="c-l5" x="20" y="116.5">}</text>
+            <text class="c-l6" x="20" y="134.5"><tspan>if</tspan> (debit != credit)</text>
+            <text class="c-l7" x="32" y="152.5"><tspan class="c-type">Console</tspan>.WriteLine(<tspan class="c-str">"ไม่สมดุล"</tspan>);</text>
+          </g>
+        </g>
+
+        <!-- from one to the other -->
+        <g transform="translate(240 148)">
+          <g class="c-beat">
+            <circle class="c-ring" r="16" fill="#0071e3"/>
+            <path d="M-6 0H6M1.5-4.5 6 0l-4.5 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- the books balance: a strip of green-bar ledger paper -->
+        <g transform="translate(240 246)">
+          <g class="c-slip">
+            <ellipse cy="22" rx="120" ry="6" fill="url(#c-shade)"/>
+            <rect x="-140" y="-18" width="280" height="36" rx="8" fill="#f2f6f1" stroke="#a9bdb4"/>
+            <rect x="-122" y="-17.5" width="244" height="35" fill="#dcebdc"/>
+            <g fill="#13233a" fill-opacity=".28">
+              <circle cx="-131" cy="-9" r="2.2"/><circle cx="-131" r="2.2"/><circle cx="-131" cy="9" r="2.2"/>
+              <circle cx="131" cy="-9" r="2.2"/><circle cx="131" r="2.2"/><circle cx="131" cy="9" r="2.2"/>
+            </g>
+            <g fill="#13233a" font-weight="600">
+              <text x="-112" y="4" font-size="11" fill="#4b5b6e">Dr</text>
+              <text class="c-mono" x="-24" y="4.5" font-size="12" text-anchor="end">12,500.00</text>
+              <text x="24" y="4" font-size="11" fill="#4b5b6e">Cr</text>
+              <text class="c-mono" x="112" y="4.5" font-size="12" text-anchor="end">12,500.00</text>
+            </g>
+            <g class="c-check">
+              <circle r="10" fill="#34c759"/>
+              <path d="M-4.5 .5-1.5 3.5 4.5-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <button class="art-toggle" type="button" data-state="playing" aria-label="หยุดภาพเคลื่อนไหว">
+      <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h2.6v11H3zM8.4 1.5H11v11H8.4z"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L4.4 1.1a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+  </article>
+
 </main>
 
 <footer class="gfoot">
@@ -442,6 +576,7 @@ html:not(.js) .art-toggle{display:none}
       <ul>
         <li><a href="agent-vault-presentation.html">Agent Vault ทำงานอย่างไร</a></li>
         <li><a href="vscode-zed-krypton.html">สามโปรแกรม รวมเป็นหนึ่ง: VS Code + Zed + Krypton</a></li>
+        <li><a href="csharp-for-accountants-pascal-foxpro.html">แผนการเรียน C# จาก Pascal และ FoxPro</a></li>
       </ul>
     </nav>
     <div class="gfoot-legal">
